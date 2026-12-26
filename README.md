@@ -29,3 +29,7 @@ Skills need **Code execution and file creation** (or **Create and edit files**) 
 
 3. Add a new skill to the table above.
 4. Upload the new ZIP to Claude. Changing this repository doesn't update a skill that is already installed.
+
+## Licence
+
+[MIT](LICENSE). You can use, change and share these skills if you keep the licence notice.

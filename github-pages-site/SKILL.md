@@ -126,7 +126,7 @@ Say that a site is live only after all of these:
 | Symptom | Cause |
 |---|---|
 | Green run, 404 | `deploy` was skipped: Pages is off. Do step 2 of the message, then a new run |
-| "not allowed to deploy to github-pages due to environment protection rules" | In Settings, Environments, `github-pages`, allow the `main` branch |
+| "not allowed to deploy to github-pages due to environment protection rules" | The site used to publish from another branch. Send the "Allow `main` to publish" step in Migrate, then start a new run |
 | Site is live but old | Pages still serves a branch: check **Source** |
 | A scheduled job commits, but nothing publishes | Pushes made with `GITHUB_TOKEN` don't start workflows. Have the job start `publish.yml` with `workflow_dispatch` |
 
@@ -181,6 +181,9 @@ One site at a time, each on a branch with a pull request.
 3. Put in the standard workflow, moving the site's own steps into the `SITE` slot. Set `output-dir: _site` and add it to `.gitignore`.
 4. For a site that commits its build, first check that nothing in the built folder was written by hand, then remove it with `git rm -r` in the same pull request. Remove it from disk too, or Quarto can copy the old build into the new one. Delete a `.nojekyll` that is no longer used.
 5. Build locally and compare the list of files with the live site's.
-6. After the merge, if the source was a branch, send step 2 of the message above. A failed `deploy` before that change is harmless: the old site stays up.
+6. After the merge, if the source was a branch, send step 2 of the message above. A failed `deploy` before that change is harmless: the old site stays up. If the site used a `gh-pages` branch, send this step too, because GitHub lets only that branch publish until `main` is added:
+
+   > **Allow `main` to publish:** open `https://github.com/OWNER/REPO/settings/environments` and click **github-pages**. Under **Deployment branches and tags**, click **Add deployment branch or tag rule**, type `main`, and click **Add rule**.
+
 7. Start the workflow, then verify, including the addresses from step 1.
 8. Delete an old `gh-pages` branch only after the new site is verified and the person agrees.
